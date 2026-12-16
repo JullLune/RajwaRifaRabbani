@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero page-hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="availability"><span class="availability-dot"></span> Building at the intersection of science & software</div>
+      <div class="hero-kicker">Physics undergraduate · Software developer · Indonesia</div>
+      <h1>Rajwa Rifa<br><em>Rabbani.</em></h1>
+      <p class="hero-role">I’m a <strong>Physics undergraduate at Universitas Pendidikan Indonesia</strong> with a software engineering background. I enjoy turning scientific questions into useful computational tools — from physics simulations to data-driven applications.</p>
+      <div class="hero-ctas"><a class="button primary" href="{{ url_for('projects') }}">Explore selected work ↘</a><a class="button" href="{{ linkedin_profile }}" target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></div>
+      <div class="hero-meta"><span>01 / Physics</span><span>02 / Computation</span><span>03 / Development</span></div>
+    </div>
+    <div class="hero-art" aria-label="Abstract exoplanet illustration">
+      <div class="art-topline"><span>Field note · 001</span><span>Stellar systems / 2026</span></div><div class="hero-index">FIG. 01 — ORBITAL STUDY</div>
+      <div class="planet-scene"><div class="planet-glow"></div><div class="orbit"><span class="orbit-dot"></span></div><div class="orbit orbit-two"><span class="orbit-dot two"></span></div><div class="planet"></div></div>
+      <div class="art-caption">Curiosity follows the orbit</div><div class="art-coord one">07° S · 107° E<br>WEST JAVA, ID</div><div class="art-coord two">PHYSICS × CODE<br><span>EST. 2026</span></div>
+    </div>
+  </div>
+  <div class="identity-strip">
+    <div class="identity-cell"><span class="eyebrow">Currently studying</span><b>Physics · UPI</b></div><div class="identity-cell"><span class="eyebrow">Academic background</span><b>Software Engineering</b></div><div class="identity-cell"><span class="eyebrow">Research interest</span><b>Computational Physics</b></div><div class="identity-cell"><span class="eyebrow">Developer identity</span><b>@JullLune</b></div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><div class="section-number">01 — About</div><h2>Science-minded.<br><em>Code-oriented.</em></h2></div><p class="section-intro">A bridge between analytical thinking and practical development — learning how software can make scientific ideas easier to explore, test, and communicate.</p></div>
+  <div class="about-home-grid"><article class="paper-card about-main"><div class="eyebrow">A short introduction</div><p>My journey began in <strong>Software Engineering (Rekayasa Perangkat Lunak)</strong>, where I developed an interest in programming, application development, data, and problem-solving. I am now pursuing <strong>Physics at Universitas Pendidikan Indonesia</strong>, bringing that engineering mindset into the study of the natural world.</p><p>I’m especially interested in the space where physics meets computation: numerical thinking, scientific visualization, data processing, and machine learning.</p><div class="tag-list"><span>Computational physics</span><span>Scientific computing</span><span>Python development</span><span>Data visualization</span><span>Machine learning</span></div><a class="text-link" href="{{ url_for('about') }}">More about Rajwa ↗</a></article><article class="paper-card note-card"><div class="eyebrow">Working principle</div><h3>Physics → Algorithm → Insight</h3><p>Start from a real question. Translate it into a model. Build a tool that makes the reasoning visible.</p><span class="note-symbol">∑</span></article></div>
+</section>
+
+<section class="section-block feature-project-block">
+  <div class="section-heading"><div><div class="section-number">02 — Featured project / A09</div><h2>Exoplanet<br><em>Classifier.</em></h2></div><p class="section-intro">A research-oriented physics and machine-learning workbench developed by a student team at Universitas Pendidikan Indonesia.</p></div>
+  <div class="feature-project-card">
+    <div class="feature-project-visual"><div class="field-label"><span>NASA / TESS / TOI</span><span>FIG. A09.01</span></div><div class="planet-scene large"><div class="planet-glow"></div><div class="orbit"><span class="orbit-dot"></span></div><div class="orbit orbit-two"><span class="orbit-dot two"></span></div><div class="planet"></div></div><div class="visual-caption">TRANSIT PHOTOMETRY · δ ≈ (Rₚ / R★)²</div></div>
+    <div class="feature-project-copy"><div class="eyebrow">Physics of Space · ★★★★ · Team project</div><h3>Reading distant worlds<br><em>through data.</em></h3><p>Explore TESS Objects of Interest through transit-physics diagnostics, catalogue data processing, Random Forest classification, model evaluation, and interactive 3D visualization.</p><div class="tag-list"><span>Python</span><span>Flask</span><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>PySide6</span><span>HTML / CSS / JS</span></div><div class="button-row"><a class="button primary" href="{{ url_for('exoplanet_project') }}">Explore project ↗</a><a class="button" href="{{ exoplanet_web_app }}" target="_blank" rel="noopener noreferrer">Open web app ↗</a><a class="button js-exe-download" href="{{ url_for('download_exoplanet') }}" download="ExoplanetClassifier.exe" data-download-url="{{ url_for('download_exoplanet') }}" data-fallback-url="{{ exoplanet_drive_fallback }}">Download Windows ↓</a></div></div>
+  </div>
+</section>
+
+<section class="section-block compact-block">
+  <div class="section-heading"><div><div class="section-number">03 — Experience & education</div><h2>Learning by<br><em>building things.</em></h2></div><p class="section-intro">A mix of product testing, software development, application support, and formal study across technology and science.</p></div>
+  <div class="two-card-grid"><article class="paper-card"><div class="eyebrow">Selected experience</div><div class="mini-timeline"><div><span>2026</span><b>Product Tester · Omoway</b></div><div><span>2024–2025</span><b>Data Entry & Application Developer · UPTD Puskesmas Babakan Surabaya</b></div><div><span>2024</span><b>Web Developer · Hikji</b></div></div><a class="text-link" href="{{ url_for('experience') }}">View experience & education ↗</a></article><article class="paper-card"><div class="eyebrow">Academic path</div><div class="education-highlight"><b>Universitas Pendidikan Indonesia</b><span>Bachelor of Science · Physics · 2026—Present</span></div><div class="education-highlight"><b>Universitas Terbuka</b><span>Bachelor’s study · Statistics · 2025—Present</span></div><div class="education-highlight"><b>SMKS ICB Cinta Teknika</b><span>Software Engineering · 2022—2025</span></div><a class="text-link" href="{{ url_for('experience') }}">Explore education ↗</a></article></div>
+</section>
+
+<section class="section-block compact-block">
+  <div class="section-heading"><div><div class="section-number">04 — Selected work</div><h2>Ideas into<br><em>applications.</em></h2></div><p class="section-intro">A small selection of work connecting physics, software, data, and real-world problems.</p></div>
+  <div class="project-list-home"><a class="project-row" href="{{ url_for('exoplanet_project') }}"><span class="project-index">001</span><span class="project-row-main"><b>Exoplanet Classifier</b><small>Physics of Space · Machine Learning · UPI / A09</small></span><span class="project-arrow">↗</span></a><a class="project-row" href="{{ url_for('projects') }}#projectile"><span class="project-index">002</span><span class="project-row-main"><b>Projectile Motion Simulator</b><small>Classical mechanics · Python · Flask · Chart.js</small></span><span class="project-arrow">↗</span></a><a class="project-row" href="{{ url_for('projects') }}#rain"><span class="project-index">003</span><span class="project-row-main"><b>Rain to Resilience</b><small>Remote sensing · Climate adaptation · Nature-based solutions</small></span><span class="project-arrow">↗</span></a></div>
+  <a class="text-link" href="{{ url_for('projects') }}">Browse all selected projects ↗</a>
+</section>
+
+<section class="contact-banner"><div><div class="eyebrow light">05 — Let’s connect</div><h2>Curiosity is better<br><em>when shared.</em></h2><p>Open to conversations around physics, scientific computing, software development, data-driven projects, and collaborative learning.</p></div><div class="contact-banner-actions"><a class="button light-button" href="{{ linkedin_profile }}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button light-button" href="{{ github_profile }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="button olive-button" href="{{ url_for('contact') }}">Contact & collaboration ↗</a></div></section>
+{% endblock %}

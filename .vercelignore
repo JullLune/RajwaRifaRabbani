@@ -1,0 +1,7 @@
+.venv
+venv
+__pycache__
+.pytest_cache
+tests
+reference_previous_portfolio.html
+.git

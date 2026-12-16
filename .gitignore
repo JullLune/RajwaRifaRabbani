@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.env
+.vercel/
+.DS_Store
+Thumbs.db
+node_modules/
+.tailwind-cache/
+# Keep the executable out of Git if it exceeds GitHub/Vercel binary limits;
+# it is optional and the Google Drive fallback is wired into the download CTA.
+# Uncomment the next line only when you intentionally want to exclude it:
+# public/download/exoplanet.exe
