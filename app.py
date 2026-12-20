@@ -18,6 +18,8 @@ GITHUB_PROFILE = "https://github.com/JullLune"
 GITHUB_REPOSITORY = "https://github.com/JullLune/ExoplanetClassifierAstroPhysicsUPI"
 LINKEDIN_PROFILE = "https://www.linkedin.com/in/rajwarifa/"
 EXOPLANET_WEB_APP = "https://exoplanetclassifierastrophysicsupi.vercel.app/"
+EXOPLANET_V2_APP = "https://exoplanet-classifier-rajwa-tess.rajwa-friend-9904.chatgpt.site/"
+NECA_NOTES = "https://github.com/JullLune/rajwaxalya/blob/main/README.md"
 EXOPLANET_DRIVE_FALLBACK = (
     "https://drive.google.com/file/d/1OYoWHIYMreZZZlJfLhGTMn-1mMBGQuDP/view?usp=sharing"
 )
@@ -36,6 +38,8 @@ def inject_global_context():
         "github_repository": GITHUB_REPOSITORY,
         "linkedin_profile": LINKEDIN_PROFILE,
         "exoplanet_web_app": EXOPLANET_WEB_APP,
+        "exoplanet_v2_app": EXOPLANET_V2_APP,
+        "neca_notes": NECA_NOTES,
         "exoplanet_drive_fallback": EXOPLANET_DRIVE_FALLBACK,
         "current_year": datetime.now().year,
     }
@@ -70,6 +74,16 @@ def exoplanet_project():
         title="Exoplanet Classifier — Project A09",
         exe_available=exe_path.is_file() and exe_path.stat().st_size > 0,
     )
+
+
+@app.get("/projects/neca")
+def neca_project():
+    return render_template("neca.html", page="projects", title="NECA / ALYA — Rajwa Rifa Rabbani")
+
+
+@app.get("/projects/projectile-motion")
+def projectile_project():
+    return render_template("projectile.html", page="projects", title="Projectile Motion — Rajwa Rifa Rabbani")
 
 
 @app.get("/toolkit")

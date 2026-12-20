@@ -20,10 +20,19 @@
       menuToggle.setAttribute('aria-expanded', String(open));
       menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobilePanel.classList.contains('open')) {
+        mobilePanel.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.focus();
+      }
+    });
     mobilePanel.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         mobilePanel.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
       });
     });
   }

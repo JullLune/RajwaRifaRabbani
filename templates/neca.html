@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading">
+  <a class="back-link" href="{{ url_for('projects') }}#neca">← Back to projects</a>
+  <div class="section-number">AI education · Bahasa Indonesia</div>
+  <h1>NECA <em>/ ALYA.</em></h1>
+  <p class="section-intro">An educational project about what happens between an input image and an image classification result.</p>
+</section>
+<section class="section-block case-layout" aria-label="About NECA and its workflow">
+  <article class="paper-card">
+    <h2>What it <em>teaches.</em></h2>
+    <p>NECA uses brain MRI image classification to illustrate how a convolutional neural network (CNN) groups images. Dr. Alya is a fictional educational character who helps explain the workflow in Bahasa Indonesia.</p>
+    <p class="notice"><strong>Not a diagnostic tool.</strong> The scores are relative, and the model cannot verify that an image is an MRI. Do not use its output for medical decisions.</p>
+    <div class="release-actions"><a class="button primary" href="{{ neca_notes }}" target="_blank" rel="noopener noreferrer">Read public project notes ↗</a></div>
+  </article>
+  <article class="paper-card">
+    <div class="project-kicker">Illustrated workflow · no patient data</div>
+    <h2>From input <em>to scores.</em></h2>
+    <div class="neca-illustration">
+      <ol class="workflow-steps">
+        <li><span class="step-num" aria-hidden="true">01</span><span><strong>Input:</strong> prepare an example image.</span></li>
+        <li><span class="step-num" aria-hidden="true">02</span><span><strong>CNN:</strong> the network detects patterns using layers of image features.</span></li>
+        <li><span class="step-num" aria-hidden="true">03</span><span><strong>Output:</strong> compare relative scores across the model’s classes.</span></li>
+      </ol>
+    </div>
+    <p class="source-note">This is a portfolio case study. No public NECA demo or release is linked here.</p>
+  </article>
+</section>
+{% endblock %}
