@@ -1,0 +1,6 @@
+.neca-preview-heading{max-width:900px}
+.neca-preview-heading .notice{margin:.8rem 0;max-width:66ch}
+#neca-load-status{margin:.85rem 0 1rem;color:#514454}
+.neca-preview-frame{height:clamp(480px,76dvh,850px);width:100%;background:#f0f8f0;border:1px solid #98bda9;border-radius:13px}
+.neca-preview-frame[hidden],#neca-launch[hidden],#neca-download[hidden]{display:none}
+@media(max-width:640px){.neca-preview-frame{height:max(570px,76dvh)}}

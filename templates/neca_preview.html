@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block head_extra %}<link rel="stylesheet" href="{{ url_for('static', filename='css/neca-preview.css') }}">{% endblock %}
+{% block content %}
+<section class="page-heading neca-preview-heading">
+  <a class="back-link" href="{{ url_for('neca_project') }}">← Back to NECA / ALYA</a>
+  <div class="section-number">Browser preview · version 0.5</div>
+  <h1>NECA <em>Portable.</em></h1>
+  <p class="section-intro">Explore the educational interface in your browser. This original portable build is loaded from GitHub when you select Start preview, about 14 MB to download.</p>
+  <p class="notice"><strong>Not a diagnostic tool.</strong> Use only example images you have permission to use. Do not open patient records or images with personal identifiers.</p>
+  <div class="release-actions">
+    <button class="button primary" id="neca-launch" type="button" hidden>Start preview</button>
+    <a class="button" id="neca-download" download="NECA_Portable.html" hidden>Download exact HTML</a>
+    <a class="button" href="{{ portable_source }}" target="_blank" rel="noopener noreferrer">Release files on GitHub ↗</a>
+  </div>
+  <p id="neca-load-status" role="status" aria-live="polite">Use a current browser with JavaScript. The release files are also available on GitHub.</p>
+</section>
+<div id="neca-preview-wrap" data-url="{{ portable_url }}" data-digest="{{ portable_sha256 }}">
+  <iframe class="neca-preview-frame" id="neca-frame" title="NECA Portable preview" sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" hidden></iframe>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/neca-preview.js') }}" defer></script>{% endblock %}

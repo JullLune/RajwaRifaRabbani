@@ -71,3 +71,25 @@ def test_refreshed_portfolio_keeps_original_destinations():
     assert client.get("/css/refine.css").status_code == 200
     assert client.get("/js/projectile.js").status_code == 200
     assert client.get("/missing-page-portfolio-check").status_code == 404
+
+
+def test_neca_preview_is_opt_in_and_does_not_embed_on_portfolio():
+    from app import app
+
+    client = app.test_client()
+    preview = client.get("/projects/neca/preview")
+    assert preview.status_code == 200
+    html = preview.get_data(as_text=True)
+    assert 'id="neca-launch"' in html
+    assert 'sandbox="allow-scripts allow-downloads"' in html
+    assert 'id="neca-frame"' in html
+    assert 'srcdoc=' not in html
+    assert 'data-digest="f6f0b545eacb7c9cb24d4cf6cd0779d20f37a04e25c43801ce623f64b00631e7"' in html
+    assert 'Not a diagnostic tool.' in html
+    for route in ("/", "/projects", "/projects/neca"):
+        response = client.get(route)
+        assert response.status_code == 200
+        body = response.get_data(as_text=True)
+        assert 'href="/projects/neca/preview"' in body
+        assert 'id="neca-frame"' not in body
+    assert client.get("/js/neca-preview.js").status_code == 200

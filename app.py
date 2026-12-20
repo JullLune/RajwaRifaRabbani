@@ -20,6 +20,8 @@ LINKEDIN_PROFILE = "https://www.linkedin.com/in/rajwarifa/"
 EXOPLANET_WEB_APP = "https://exoplanetclassifierastrophysicsupi.vercel.app/"
 EXOPLANET_V2_APP = "https://exoplanet-classifier-rajwa-tess.rajwa-friend-9904.chatgpt.site/"
 NECA_NOTES = "https://github.com/JullLune/rajwaxalya/blob/main/README.md"
+NECA_PORTABLE_REVISION = "e8aa5ab84752a2ef02763f6670382cc49d07ea49"
+NECA_PORTABLE_SHA256 = "f6f0b545eacb7c9cb24d4cf6cd0779d20f37a04e25c43801ce623f64b00631e7"
 EXOPLANET_DRIVE_FALLBACK = (
     "https://drive.google.com/file/d/1OYoWHIYMreZZZlJfLhGTMn-1mMBGQuDP/view?usp=sharing"
 )
@@ -79,6 +81,18 @@ def exoplanet_project():
 @app.get("/projects/neca")
 def neca_project():
     return render_template("neca.html", page="projects", title="NECA / ALYA — Rajwa Rifa Rabbani")
+
+
+@app.get("/projects/neca/preview")
+def neca_preview():
+    return render_template(
+        "neca_preview.html",
+        page="projects",
+        title="NECA Portable Preview — Rajwa Rifa Rabbani",
+        portable_url=f"https://raw.githubusercontent.com/JullLune/rajwaxalya/{NECA_PORTABLE_REVISION}/portable/",
+        portable_source=f"https://github.com/JullLune/rajwaxalya/tree/{NECA_PORTABLE_REVISION}/portable",
+        portable_sha256=NECA_PORTABLE_SHA256,
+    )
 
 
 @app.get("/projects/projectile-motion")
