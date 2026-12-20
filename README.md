@@ -2,6 +2,12 @@
 
 A Flask-powered personal portfolio with a dedicated Exoplanet Classifier A09 case study. The site is built with **Flask, Jinja HTML templates, CSS, JavaScript, and Tailwind CSS**. It is structured for GitHub and Vercel deployment.
 
+## Selected work
+
+- **Exoplanet Classifier v2:** [public browser demo](https://exoplanet-classifier-rajwa-tess.rajwa-friend-9904.chatgpt.site/), linked from the portfolio’s existing case study. The original web app and Windows download remain available.
+- **NECA / ALYA:** educational image-classification case study at `/projects/neca`. It is not a diagnostic tool, and no private model or imagery is hosted here.
+- **Projectile Motion:** dependency-free browser preview at `/projects/projectile-motion`; the original source and previous hosting address are documented on the Projects page.
+
 ## Highlights
 
 - Separate navigation pages: Home, About, Experience, Projects, Toolkit, GitHub, and Contact.

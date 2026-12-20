@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading">
+  <a class="back-link" href="{{ url_for('projects') }}#projectile">← Back to projects</a>
+  <div class="section-number">Physics lab · Classical mechanics</div>
+  <h1>Projectile <em>motion.</em></h1>
+  <p class="section-intro">Explore the path of a ball launched from ground level. This preview uses ideal motion with no air resistance and gravitational acceleration of 9.81 m/s².</p>
+</section>
+<section class="section-block case-layout" aria-label="Interactive projectile motion preview">
+  <form class="paper-card" id="trajectory-controls">
+    <h2>Set the <em>launch.</em></h2>
+    <label class="trajectory-field">Speed <output id="velocity-display" for="velocity">16 m/s</output><input type="range" min="2" max="30" step="1" value="16" id="velocity"></label>
+    <label class="trajectory-field">Angle <output id="angle-display" for="angle">45°</output><input type="range" min="5" max="85" step="1" value="45" id="angle"></label>
+    <div class="release-actions"><a class="button" href="https://github.com/JullLune/simulasigerakparabola" target="_blank" rel="noopener noreferrer">Original project source ↗</a></div>
+    <noscript><p class="notice">Enable JavaScript to update the preview. The source link remains available.</p></noscript>
+  </form>
+  <article class="paper-card trajectory-preview">
+    <h2>The <em>trajectory.</em></h2>
+    <svg viewBox="0 0 500 250" role="img" aria-labelledby="trajectory-title trajectory-desc">
+      <title id="trajectory-title">Simulated path of the ball</title>
+      <desc id="trajectory-desc">The calculated path rises from the left, reaches a peak, and returns to ground level.</desc>
+      <path d="M35 210H465 M35 25V210" fill="none" stroke="#665e6b" stroke-width="2"/>
+      <path id="trajectory-path" fill="none" stroke="#674478" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <p id="trajectory-stats" role="status" aria-live="polite">Distance, peak height, and flight time appear here.</p>
+  </article>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/projectile.js') }}" defer></script>{% endblock %}

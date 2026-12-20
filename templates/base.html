@@ -7,7 +7,7 @@
   <meta name="description" content="Rajwa Rifa Rabbani — Physics undergraduate at Universitas Pendidikan Indonesia, software developer, and computational science enthusiast.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ title or 'Rajwa Rifa Rabbani — Physics, Software & Computation' }}">
-  <meta property="og:description" content="Personal portfolio of Rajwa Rifa Rabbani. Physics, software engineering, scientific computing, and Exoplanet Classifier.">
+  <meta property="og:description" content="Personal portfolio of Rajwa Rifa Rabbani. Physics, software engineering, scientific computing, Exoplanet Classifier v2, and NECA.">
   <title>{{ title or 'Rajwa Rifa Rabbani — Physics, Software & Computation' }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +23,12 @@
     };
   </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/refine.css') }}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='15' fill='%23493b4a'/%3E%3Cellipse cx='50' cy='50' rx='43' ry='18' transform='rotate(-28 50 50)' fill='none' stroke='%239aa452' stroke-width='5'/%3E%3C/svg%3E">
   {% block head_extra %}{% endblock %}
 </head>
 <body class="bg-paper text-ink font-sans antialiased">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="paper-grain" aria-hidden="true"></div>
   <header class="topbar">
     <div class="site-wrap topbar-inner">
@@ -45,7 +47,7 @@
       </nav>
       <div class="top-actions">
         <a class="button small" href="{{ github_profile }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobilePanel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
       </div>
     </div>
     <nav class="mobile-panel site-wrap" id="mobilePanel" aria-label="Mobile navigation">
@@ -53,7 +55,7 @@
     </nav>
   </header>
 
-  <main id="main-content" class="site-wrap page-main">
+  <main id="main-content" tabindex="-1" class="site-wrap page-main">
     {% block content %}{% endblock %}
   </main>
 
