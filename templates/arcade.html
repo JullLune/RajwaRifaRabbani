@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block head_extra %}<link rel="stylesheet" href="{{ url_for('static', filename='css/arcade.css') }}">{% endblock %}
+{% block content %}
+<section class="mini-arcade" aria-labelledby="arcade-title">
+  <div class="arcade-hero">
+    <div class="arcade-intro">
+      <a href="{{ github_profile }}">@JullLune on GitHub</a>
+      <p class="arcade-kicker">Snack break in orbit</p>
+      <h1 id="arcade-title">Rajwa’s Mini Arcade</h1>
+      <p>Two tiny games for a study break. Grab a snack, pick a game, and go.</p>
+    </div>
+    <img src="{{ url_for('static', filename='rajwa-mascot.png') }}" alt="" class="arcade-mascot" width="186" height="186">
+  </div>
+  <div class="arcade-stage">
+    <div class="arcade-panel">
+      <h2>Pick a game</h2>
+      <div class="arcade-modes" role="group" aria-label="Game">
+        <button type="button" data-mode="snake" aria-pressed="true"><span aria-hidden="true">🪐</span> Orbit Snake</button>
+        <button type="button" data-mode="catch" aria-pressed="false"><span aria-hidden="true">🍪</span> Snack Catch</button>
+      </div>
+      <div class="arcade-summary"><span>Score</span> <strong id="arcade-score">0</strong></div>
+      <p id="arcade-status" role="status">Collect treats and avoid the walls or your own tail. Select Start.</p>
+      <button type="button" id="arcade-start" class="arcade-start">Start</button>
+      <p class="arcade-help" id="arcade-help">Use arrow keys on the board, or tap the arrow buttons. Space pauses or resumes.</p>
+    </div>
+    <div class="arcade-play">
+      <canvas id="arcade-board" role="img" width="480" height="480" tabindex="0" aria-label="Orbit Snake game board" aria-describedby="arcade-help">Use a browser with canvas support to play.</canvas>
+      <div class="arcade-controls" role="group" aria-label="Touch controls">
+        <button type="button" data-control="up" aria-label="Move up">↑</button>
+        <button type="button" data-control="left" aria-label="Move left">←</button>
+        <button type="button" data-control="down" aria-label="Move down">↓</button>
+        <button type="button" data-control="right" aria-label="Move right">→</button>
+      </div>
+    </div>
+  </div>
+  <noscript><p>Enable JavaScript to play. The rest of the portfolio works without it.</p></noscript>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/arcade.js') }}" defer></script>{% endblock %}

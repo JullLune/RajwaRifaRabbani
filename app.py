@@ -86,6 +86,11 @@ def projectile_project():
     return render_template("projectile.html", page="projects", title="Projectile Motion — Rajwa Rifa Rabbani")
 
 
+@app.get("/arcade")
+def arcade():
+    return render_template("arcade.html", page="", title="JullLune Mini Arcade — Rajwa Rifa Rabbani")
+
+
 @app.get("/toolkit")
 def toolkit():
     return render_template("toolkit.html", page="toolkit", title="Toolkit — Rajwa Rifa Rabbani")

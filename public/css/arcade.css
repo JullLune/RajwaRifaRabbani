@@ -1,0 +1,26 @@
+.mini-arcade{--space:#211a2b;--soft:#f9f0ff;--lavender:#e5d2ff;--mint:#d3f5cd;--line:#9e83b2;max-width:1000px;margin:clamp(1.25rem,5vw,3rem) auto 3rem;color:var(--space)}
+.arcade-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 35%,#4d3766,transparent 56%),#2a2038;color:#fff7ff;border:1px solid #654d7c;border-radius:24px;padding:clamp(1.15rem,4vw,2.5rem);display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.arcade-intro>a{color:#f0d8ff;text-underline-offset:4px}
+.arcade-intro h1{font:700 clamp(2rem,7.1vw,4.45rem)/.99 'DM Sans',system-ui,sans-serif;letter-spacing:-.055em;color:#fbf2ff;margin:.3rem 0 .6rem;overflow-wrap:anywhere}
+.arcade-intro p:last-child{margin:0;font-size:1rem}
+.arcade-kicker{color:var(--mint);font-size:.85rem;margin:.9rem 0 .2rem}
+.arcade-mascot{width:clamp(72px,19vw,150px);height:auto;image-rendering:pixelated;object-fit:contain;flex:none;animation:arcade-bob 2.8s ease-in-out 1}
+@keyframes arcade-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.arcade-stage{display:grid;grid-template-columns:minmax(215px,.85fr) minmax(0,1.15fr);gap:clamp(.8rem,3vw,1.6rem);margin-top:1.15rem;align-items:start}
+.arcade-panel{padding:1.15rem;border:1px solid #c7aecf;border-radius:17px;background:var(--soft);min-width:0}
+.arcade-panel h2{font-size:1.35rem;font-weight:700;margin:0 0 .7rem}
+.arcade-modes,.arcade-summary{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.arcade-summary{justify-content:space-between;margin-top:1rem;padding:.6rem .75rem;border-radius:.6rem;background:#ebdff1}
+.arcade-summary strong{font-variant-numeric:tabular-nums}
+.mini-arcade button{min-width:48px;min-height:48px;border-radius:.65rem;border:1px solid #765a8b;padding:.4rem .65rem;color:var(--space);background:#f3e7fc;font-weight:600;touch-action:manipulation;cursor:pointer}
+.arcade-modes button[aria-pressed=true],.mini-arcade .arcade-start{background:var(--mint);border-color:#537557}
+.mini-arcade button:hover:not(:disabled){box-shadow:inset 0 0 0 1px #48345c}
+.mini-arcade button:disabled{opacity:.38;cursor:default}
+.mini-arcade #arcade-status{margin:.85rem 0;min-height:3em}
+.arcade-help{margin:.7rem 0 0;line-height:1.4;font-size:.9rem}
+.arcade-play{min-width:0}
+#arcade-board{display:block;width:100%;max-width:480px;height:auto;aspect-ratio:1;margin:auto;background:var(--space);border:3px solid var(--line);border-radius:16px}
+.arcade-controls{display:flex;justify-content:center;gap:.45rem;margin:.75rem auto 0}
+.arcade-controls button{font-size:1.24rem}
+@media(max-width:620px){.arcade-stage{grid-template-columns:minmax(0,1fr)}.arcade-panel{padding:.85rem}.arcade-hero{gap:.25rem}.arcade-mascot{width:clamp(68px,19vw,110px)}}
+@media(prefers-reduced-motion:reduce){.arcade-mascot{animation:none}}
